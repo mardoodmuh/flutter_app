@@ -1,6 +1,7 @@
-import 'package:app/models/response.dart';
-import 'package:app/widgets/card_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:yabanizy/l10n/app_localizations.dart';
+import 'package:yabanizy/models/response.dart';
+import 'package:yabanizy/widgets/card_widget.dart';
 
 class HiraganaPage extends StatelessWidget {
   const HiraganaPage({super.key, required this.title});
@@ -8,10 +9,11 @@ class HiraganaPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          title.toUpperCase(),
+          l10n.navHiragana,
           style: const TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
@@ -26,11 +28,14 @@ class HiraganaPage extends StatelessWidget {
           future: ApiService.fetchData(),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
-              // While data is being fetched, show a loading indicator
               return const Center(child: CircularProgressIndicator());
             } else if (snapshot.hasError) {
-              // If there's an error, display an error message
-              return Text('Error: ${snapshot.error}');
+              return Center(
+                child: Text(
+                  l10n.errorLoading(snapshot.error.toString()),
+                  style: const TextStyle(color: Colors.white),
+                ),
+              );
             } else {
               List<KanaTypes>? data = snapshot.data;
               return ListView.builder(
@@ -54,7 +59,7 @@ class HiraganaPage extends StatelessWidget {
                               examples: [
                                 ...e.ex.map((i) {
                                   return Text(
-                                    '${i.word} ${i.meaning_capitalized}',
+                                    '${i.word} ${i.displayMeaning}',
                                     style: const TextStyle(
                                         fontSize: 16, color: Colors.white),
                                   );

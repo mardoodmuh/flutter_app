@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:yabanizy/config.dart';
 
 class CardWidget extends StatelessWidget {
   const CardWidget(
@@ -72,7 +73,7 @@ class CardWidget extends StatelessWidget {
                     ? ClipRRect(
                         borderRadius: BorderRadius.circular(10),
                         child: Image.network(
-                          'https://mardood.pythonanywhere.com//media/$characters/static/150x150/$character.png',
+                          '$apiBaseUrl/media/$characters/static/150x150/$character.png',
                           width: 90,
                           height: 90,
                         ),

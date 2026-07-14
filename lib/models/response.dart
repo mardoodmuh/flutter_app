@@ -1,16 +1,19 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:yabanizy/config.dart';
 
 class Ex {
   int id;
   String word;
-  String meaning_capitalized;
+  String meaningCapitalized;
+  String meaningAr;
   String romaji;
 
   Ex({
     required this.id,
     required this.word,
-    required this.meaning_capitalized,
+    required this.meaningCapitalized,
+    required this.meaningAr,
     required this.romaji,
   });
 
@@ -18,10 +21,15 @@ class Ex {
     return Ex(
       id: json['id'] ?? 0,
       word: json['word'] ?? '',
-      meaning_capitalized: json['meaning_capitalized'] ?? '',
+      meaningCapitalized: json['meaning_capitalized'] ?? '',
+      meaningAr: json['meaning_ar'] ?? '',
       romaji: json['romaji'] ?? '',
     );
   }
+
+  /// Arabic meaning when available, falling back to the English one so the
+  /// screen never shows a blank label while translation coverage grows.
+  String get displayMeaning => meaningAr.isNotEmpty ? meaningAr : meaningCapitalized;
 }
 
 class Hiragana {
@@ -120,8 +128,8 @@ class KanaTypes {
 
 class ApiService {
   static Future<List<KanaTypes>> fetchData() async {
-    final response = await http
-        .get(Uri.parse('https://mardood.pythonanywhere.com/api/kanatypes/'));
+    final response =
+        await http.get(Uri.parse('$apiBaseUrl/api/kanatypes/'));
 
     if (response.statusCode == 200) {
       final List<dynamic> jsonResponse =
