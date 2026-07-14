@@ -1,0 +1,55 @@
+{
+  "@@locale": "ar",
+  "appTitle": "يابانيزي",
+  "navHiragana": "الهيراغانا",
+  "navKatakana": "الكاتاكانا",
+  "navKanji": "الكانجي",
+  "navDictionary": "القاموس",
+  "navQuizzes": "الاختبارات",
+  "loading": "جارٍ التحميل...",
+  "errorLoading": "حدث خطأ أثناء تحميل البيانات: {error}",
+  "@errorLoading": {
+    "placeholders": {
+      "error": {"type": "String"}
+    }
+  },
+  "searchHint": "ابحث بالعربية أو اليابانية أو الروماجي",
+  "filterByMajor": "التخصص",
+  "allMajors": "كل التخصصات",
+  "noResults": "لا توجد نتائج",
+  "quizStart": "ابدأ الاختبار",
+  "quizScoreLabel": "النتيجة: {score} من {total}",
+  "@quizScoreLabel": {
+    "placeholders": {
+      "score": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "quizNext": "التالي",
+  "quizFinish": "إنهاء الاختبار",
+  "quizFinished": "انتهى الاختبار!",
+  "quizCorrect": "إجابة صحيحة!",
+  "quizWrong": "إجابة خاطئة، الصحيح هو: {answer}",
+  "@quizWrong": {
+    "placeholders": {
+      "answer": {"type": "String"}
+    }
+  },
+  "quizPickMeaning": "ما معنى {character}؟",
+  "@quizPickMeaning": {
+    "placeholders": {
+      "character": {"type": "String"}
+    }
+  },
+  "comingSoon": "قريباً",
+  "kanjiListTitle": "قائمة الكانجي",
+  "jlptLevel": "المستوى: {level}",
+  "@jlptLevel": {
+    "placeholders": {
+      "level": {"type": "String"}
+    }
+  },
+  "chooseTrack": "اختر مسار الاختبار",
+  "playAudio": "تشغيل النطق",
+  "retry": "إعادة المحاولة"
+}
